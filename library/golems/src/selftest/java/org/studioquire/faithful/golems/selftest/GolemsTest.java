@@ -1230,6 +1230,13 @@ public final class GolemsTest extends WorldTest {
 				if (s.itemId == Block.IRON_BLOCK.id || s.getItem() == Item.IRON_INGOT) iron += s.count;
 			}
 			check("and drops its core and its tool, and not the iron", core == 1 && tools == 1 && iron == 0 && carried == 0);
+			hold(new ItemStack(Item.IRON_INGOT, 5));
+			g.interact(player);
+			check("an ingot doesn't stand a killed one up again", !g.isAlive() && player.getHand().count == 5);
+			hold(new ItemStack(Item.IRON_PICKAXE));
+			g.interact(player);
+			check("nor does it take a tool", g.tool() == null && player.getHand() != null);
+			hold(null);
 		});
 	}
 

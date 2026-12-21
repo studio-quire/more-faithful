@@ -21,6 +21,7 @@ import org.studioquire.oldfaithful.core.api.Codec;
 import org.studioquire.oldfaithful.core.api.Content;
 import org.studioquire.oldfaithful.core.api.FaithfulMod;
 import org.studioquire.oldfaithful.core.api.ItemEntry;
+import org.studioquire.oldfaithful.core.api.Lifecycle;
 import org.studioquire.oldfaithful.core.api.Mod;
 import org.studioquire.oldfaithful.core.api.Recipes;
 import org.studioquire.oldfaithful.core.api.Tools;
@@ -62,6 +63,7 @@ public final class Golems implements FaithfulMod {
 		Recipes.shaped(new ItemStack(pole.get(), 4), "R", "I", 'R', Item.REDSTONE, 'I', Item.IRON_INGOT);
 		poles = mod.attachment("boundary_poles", Attachment.chunk(Codec.BYTES)).persist();
 		PoleClaims.init();
+		Lifecycle.onWorldUnload(WalkMap::forget);
 		job("pickaxe", PickaxeJob::new);
 		job("hoe", HoeJob::new);
 		job("sword", SwordJob::new);

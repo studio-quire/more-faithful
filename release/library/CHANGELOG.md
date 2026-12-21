@@ -6,6 +6,32 @@ and each entry named the edition releases the packs were built on. The pack is n
 [More Faithful](https://github.com/studio-quire/more-faithful), with its own changelog. Entries say what a player or
 server owner notices.
 
+## 0.10.2 (2026-12-21)
+
+Faithful Settings is Old Faithful 0.2.11's.
+
+- **World Rules** can no longer cost you your statistics and achievements. With Bows Wear Out on, the first bow you
+  wore out was counted in your statistics, which beta can't read without this mod: starting the game once with World
+  Rules switched off or removed, or taking the same statistics to a game without it, lost all of them, achievements too.
+  Broken bows aren't counted any more. If you've worn out a bow and mean to do either, play this version with World Rules
+  on first, until your statistics have saved (they do as you play, and when you leave a world): that takes the count out.
+  Statistics already lost can't be brought back.
+- **Faithful Core**: a world's rules file (or the one your new worlds start from) that can't be read for a moment,
+  while another program holds it, is tried again and never written over unread. It was taken as empty, and the next
+  rule you changed was saved without the others. If it still can't be read, the world runs on the rules the mods start
+  with until you open it again, and rules can't be changed meanwhile.
+- **Faithful Core**: land copied to another place in a world by an outside tool keeps what the library's mods stored in
+  it, with Pure Faithful 0.1.8's saves mod or later; it was lost as the land loaded.
+- **Faithful Core**: a backup that fails while it's reading the world's folder no longer leaves its unfinished zip
+  behind.
+- **Golems**: a killed golem takes nothing in the second it lies there. An iron ingot given to it then, as when you're
+  mending it in a fight, stood it up again beside the core and tool it had just dropped, and a tool given to it was
+  lost.
+- **Golems**: a golem with a hoe no longer sows where it's too dark for a crop to stay. Each crop popped off again,
+  usually without its seeds, so the dark end of a field used up every seed the golem and its chest had.
+- **Wolf Packs** and **Golems**: a world you've left no longer stays in memory until you close the game, as it
+  could once a skeleton had shot at something there or a golem had looked for work.
+
 ## 0.10.1 (2026-11-15)
 
 Faithful Settings is Old Faithful 0.2.10's, unchanged since 0.2.8's but for its version.

@@ -68,6 +68,7 @@ final class HoeJob extends Job {
 					remember(x, y, z);
 					int above = world.getBlockId(x, y + 1, z);
 					if (above == 0) {
+						if (!lightEnough(x, y + 1, z)) continue;
 						gaps++;
 						if (seeds) found.add(new Target(x, y + 1, z, SOW));
 					} else if (ripe(x, y + 1, z)) {
@@ -87,7 +88,7 @@ final class HoeJob extends Job {
 				i.remove();
 				continue;
 			}
-			if (world.getBlockId(x, y + 1, z) != 0) continue;
+			if (world.getBlockId(x, y + 1, z) != 0 || !lightEnough(x, y + 1, z)) continue;
 			gaps++;
 			if (seeds) found.add(new Target(x, y + 1, z, TILL));
 		}
@@ -179,6 +180,11 @@ final class HoeJob extends Job {
 			golem.afterWear();
 		}
 		golem.worked++;
+	}
+
+	/** Beta's rule for a plant ({@code PlantBlock.canGrow}): in less light a crop pops off again, its seed mostly lost, so a dark end of a field would take every seed there is, one at a time. */
+	private boolean lightEnough(int x, int y, int z) {
+		return world.getBrightness(x, y, z) >= 8 || world.hasSkyLight(x, y, z);
 	}
 
 	private boolean ripe(int x, int y, int z) {

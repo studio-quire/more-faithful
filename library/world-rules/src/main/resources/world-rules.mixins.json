@@ -3,5 +3,6 @@
   "package": "org.studioquire.faithful.worldrules.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["BowItemMixin", "ExplosionMixin", "NaturalSpawnerMixin", "PickupMixin", "PlayerEntityMixin"],
+  "client": ["PlayerStatsMixin"],
   "injectors": {"defaultRequire": 1}
 }

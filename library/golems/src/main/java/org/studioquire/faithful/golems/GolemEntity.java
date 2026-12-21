@@ -378,11 +378,13 @@ public class GolemEntity extends MobEntity {
 	 * an ingot at a time as beta's held click feeds a wolf, up to whole.
 	 */
 	public boolean exchanges(ItemStack hand) {
-		return hand == null || Golems.jobFor(hand) != null;
+		return isAlive() && (hand == null || Golems.jobFor(hand) != null);
 	}
 
 	@Override
 	public boolean interact(PlayerEntity player) {
+		// Killed, it lies there a second yet, and has already dropped all it had: an ingot would stand it up again beside its own core, and a tool would go with it.
+		if (!isAlive()) return false;
 		ItemStack hand = player.getHand();
 		if (hand == null) {
 			if (world.isRemote) return true;

@@ -1,6 +1,7 @@
 package org.studioquire.oldfaithful.core.impl;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -105,7 +106,7 @@ public final class SeenMods {
 			}
 			// Stopped during the last file: given up all the same.
 			if (!stopped) stopped = progress.stopped();
-		} catch (IOException e) {
+		} catch (IOException | UncheckedIOException e) { // the walk's own come unchecked
 			System.out.println("[faithful-core] WARN Could not back up " + world + ": " + e);
 			stopped = true;
 		}

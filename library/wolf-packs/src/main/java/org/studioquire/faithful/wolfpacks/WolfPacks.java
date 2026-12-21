@@ -2,6 +2,7 @@ package org.studioquire.faithful.wolfpacks;
 
 import org.studioquire.oldfaithful.core.api.BoolRule;
 import org.studioquire.oldfaithful.core.api.FaithfulMod;
+import org.studioquire.oldfaithful.core.api.Lifecycle;
 import org.studioquire.oldfaithful.core.api.Mod;
 import org.studioquire.oldfaithful.core.api.Ticks;
 
@@ -27,5 +28,6 @@ public final class WolfPacks implements FaithfulMod {
 		WolfFood.init(mod);
 		Watch.init(mod);
 		Ticks.onServer(Packs::tickClock);
+		Lifecycle.onWorldUnload(world -> Packs.forget());
 	}
 }

@@ -243,7 +243,9 @@ Faithful's own small mod, `morefaithful-presets` in `.minecraft/mods`.
 ### Updating
 
 Import the new zip as a new instance, then copy your worlds from the old instance's `.minecraft/saves` into the new
-one's, and `.minecraft/config` to keep your settings, your preset and the mods you'd turned on or off beyond it. The new
+one's, `.minecraft/stats` to keep your statistics and achievements, `.minecraft/options.txt` to keep your controls and
+the game's own options, and `.minecraft/config` to keep your settings, your
+preset and the mods you'd turned on or off beyond it. The new
 instance comes on High, every mod on; at its first start the game sets its mods back to your preset and switches and,
 if that changes anything, the title screen asks you to restart once before you open a world. A mod that's new to the pack is on if your preset
 has it. If you'd added a mod yourself (Wary Creepers, say), copy its jar into the new `.minecraft/mods-library` too,

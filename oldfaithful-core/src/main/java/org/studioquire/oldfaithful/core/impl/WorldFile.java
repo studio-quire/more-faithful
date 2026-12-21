@@ -21,6 +21,8 @@ final class WorldFile {
 	private final Path file;
 	private final String header;
 	private String text = "";
+	/** There, but another program holds it: what it says isn't known, so nothing is written over it. */
+	private boolean unread;
 
 	WorldFile(Path file) {
 		this(file, HEADER);
@@ -30,11 +32,22 @@ final class WorldFile {
 	WorldFile(Path file, String header) {
 		this.file = file;
 		this.header = header;
-		if (Files.isRegularFile(file)) {
+		if (!Files.isRegularFile(file)) return;
+		for (int attempt = 1; ; attempt++) {
 			try {
 				text = ConfigFile.read(file);
+				return;
 			} catch (IOException e) {
-				System.out.println("[faithful-core] WARN Could not read " + file + ", so it's taken as empty: " + e);
+				if (attempt == 4) {
+					unread = true;
+					System.out.println("[faithful-core] WARN Could not read " + file + ", so it's taken as empty for now, and left as it is: " + e);
+					return;
+				}
+			}
+			try {
+				Thread.sleep(25);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
 			}
 		}
 	}
@@ -49,6 +62,10 @@ final class WorldFile {
 
 	/** Several lines in one write, in the map's order. */
 	boolean set(Map<String, String> lines) {
+		if (unread) {
+			System.out.println("[faithful-core] WARN Not saving " + String.join(", ", lines.keySet()) + " in " + file + ", which couldn't be read");
+			return false;
+		}
 		String next = text.isEmpty() ? header : text;
 		for (Map.Entry<String, String> e : lines.entrySet()) next = ConfigFile.set(next, e.getKey(), e.getValue());
 		try {

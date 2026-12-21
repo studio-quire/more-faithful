@@ -7,6 +7,28 @@ it's built on, each as those releases have them;
 [Still Faithful's](https://github.com/studio-quire/still-faithful/blob/main/CHANGELOG.md) cover those. Entries say what a
 player or server owner notices.
 
+## 0.10.2 (2026-12-21)
+
+On the Faithful Library 0.10.2 and Still Faithful 0.9.2, on Old Faithful 0.2.11 and Pure Faithful 0.1.8. Two reasons to
+update: land and statistics that could be lost.
+
+- From Pure Faithful 0.1.8: it fixes several ways a world could still lose land (a region file another
+  program, such as cloud sync, is holding; a full disk; an old world's conversion) or a player what they carried.
+- From the Faithful Library 0.10.2: **World Rules** can no longer cost you your statistics and achievements. New worlds
+  here start with Bows Wear Out on, and once you'd worn out a bow, starting the game with World Rules switched off lost
+  all of them. If you've worn out a bow and mean to turn World Rules off, play this version with it on first, until your
+  statistics have saved (they do as you play, and when you leave a world).
+- **Golems** (in High): a killed golem can't be stood up again by an iron ingot in the second it lies there, nor take a
+  tool with it; and one with a hoe no longer wastes its seeds where it's too dark for a crop to stay.
+- A world you've left no longer stays in memory until you close the game (from Wolf Packs and Golems), and a
+  settings or rules file that can't be read for a moment no longer loses its other settings when you change one. The
+  library's, Old Faithful's and Pure Faithful's changelogs have the detail.
+- **Updating**: as before, copy your worlds and `.minecraft/config` from the old instance; your preset and the mods
+  you turned on or off beyond it come with `config`. Copy `.minecraft/stats` too, which holds your statistics and
+  achievements, and `.minecraft/options.txt`, your controls and the game's own options; our notes until now didn't say
+  so. If you updated without `stats`, it's still in your old instance; copied in now, it replaces what you've earned
+  since. From 0.8.0 or before, the new instance starts on High with every mod on (0.9.0's entry has the rest).
+
 ## 0.10.1 (2026-11-15)
 
 On the Faithful Library 0.10.1 and Still Faithful 0.9.1, on Old Faithful 0.2.10 and Pure Faithful 0.1.7.

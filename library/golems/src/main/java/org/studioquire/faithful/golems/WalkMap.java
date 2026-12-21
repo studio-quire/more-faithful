@@ -50,6 +50,11 @@ final class WalkMap {
 		return shared;
 	}
 
+	/** A world's gone: the last search's isn't kept in memory for it. */
+	static void forget(World world) {
+		if (shared != null && shared.world == world) shared.world = null;
+	}
+
 	/** Everywhere it can walk to from this cell, inside the rectangle given (at most 1024 across). The start counts as a node wherever it is: in water, mid-jump. */
 	void search(World world, int x, int y, int z, int minX, int minZ, int maxX, int maxZ) {
 		this.world = world;

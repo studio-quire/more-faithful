@@ -14,7 +14,7 @@ import org.studioquire.faithful.worldrules.WorldRules;
 
 /**
  * Bows Wear Out. Beta's most damage is the item's, one for the whole game, and the rule is a world's, so the bow gets later versions' in its field, which
- * only the game's start reads (through {@code Item.isDamageable}: the statistics' broken-bow count, Item Repair's recipes), and {@code getMaxDamage}, which
+ * only the game's start reads (through {@code Item.isDamageable}: the statistics' list of what can break, which {@code PlayerStatsMixin} keeps bows out of the counts of, Item Repair's recipes), and {@code getMaxDamage}, which
  * everything after asks (the bar, the wear, the break, a stack's {@code isDamageable}), answers by the world's rule: here, or as the server said. Off,
  * the bow is beta's, a worn one's wear kept unshown, and each world or server a client moves to is read afresh.
  * <p>

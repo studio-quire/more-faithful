@@ -3,6 +3,7 @@ package org.studioquire.faithful.worldrules.selftest.client;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.stat.Stats;
 import org.studioquire.faithful.harness.test.client.ClientTest;
 import org.studioquire.faithful.worldrules.WorldRules;
 import org.studioquire.oldfaithful.core.impl.Rules;
@@ -68,6 +69,7 @@ public final class RulesClientTest extends ClientTest {
 		});
 		wait(10);
 		then(() -> check("and it doesn't come back from the world", held() == null));
+		then(() -> check("and no broken bow is counted, which beta's statistics file can't hold without this mod", Stats.BROKEN[Item.BOW.id] != null && mc.stats.get(Stats.BROKEN[Item.BOW.id]) == 0));
 		scene("bow held", "none", "7");
 		scene("rule", "bows_wear_out", "false");
 		scene("bow kit", "300");

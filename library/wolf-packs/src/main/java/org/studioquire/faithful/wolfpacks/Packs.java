@@ -79,6 +79,15 @@ public final class Packs {
 	private Packs() {
 	}
 
+	/**
+	 * A world's gone. What these hold leads back to their own keys through the world (a shooter's target to its world and the shooter in it), so being weak they'd never let go: each world
+	 * left would have stayed in memory whole, every chunk of it, until the game was closed.
+	 */
+	static void forget() {
+		PACKS.clear();
+		SHOT_AT.clear();
+	}
+
 	static void tickClock() {
 		clock++;
 	}
@@ -217,7 +226,8 @@ public final class Packs {
 		for (Object o : owner.world.collectEntitiesByClass(LivingEntity.class, owner.boundingBox.expand(ENEMY, ENEMY_UP, ENEMY))) {
 			LivingEntity e = (LivingEntity) o;
 			if (!e.isAlive() || excluded(owner, e) || !(after(owner, e) && feetApart(owner, e) <= GUARD || shotAt(owner, e))) continue;
-			if (!pack.called.contains(e)) pack.called.add(e);
+			// Read, and cleared out, only while the pack spreads out.
+			if (on() && !pack.called.contains(e)) pack.called.add(e);
 			pack.fightUntil = clock + LINGER;
 			double d = owner.getSquaredDistance(e);
 			if (pack.guarded == null || d < best) {
